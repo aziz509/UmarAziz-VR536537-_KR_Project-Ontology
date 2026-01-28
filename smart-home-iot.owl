@@ -1,0 +1,584 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://example.org/smarthome-iot#"
+     xml:base="https://example.org/smarthome-iot"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="https://example.org/smarthome-iot#SmartHomeIoT">
+        <rdfs:comment xml:lang="en">A small OWL 2 ontology for smart home devices, rooms, sensors, actuators, observations, and simple automation rules.</rdfs:comment>
+        <rdfs:label xml:lang="en">Smart Home / IoT Ontology (Exam Project)</rdfs:label>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/smarthome-iot#controls -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/smarthome-iot#controls">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Actuator"/>
+        <rdfs:range rdf:resource="https://example.org/smarthome-iot#Appliance"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#hasRoom -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/smarthome-iot#hasRoom">
+        <owl:inverseOf rdf:resource="https://example.org/smarthome-iot#partOfHome"/>
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Home"/>
+        <rdfs:range rdf:resource="https://example.org/smarthome-iot#Room"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#livesIn -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/smarthome-iot#livesIn">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Person"/>
+        <rdfs:range rdf:resource="https://example.org/smarthome-iot#Home"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#locatedIn -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/smarthome-iot#locatedIn">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Device"/>
+        <rdfs:range rdf:resource="https://example.org/smarthome-iot#Room"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#monitors -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/smarthome-iot#monitors">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Sensor"/>
+        <rdfs:range rdf:resource="https://example.org/smarthome-iot#PropertyType"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#observedProperty -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/smarthome-iot#observedProperty">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Observation"/>
+        <rdfs:range rdf:resource="https://example.org/smarthome-iot#PropertyType"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#partOfHome -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/smarthome-iot#partOfHome">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Room"/>
+        <rdfs:range rdf:resource="https://example.org/smarthome-iot#Home"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#producedBy -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/smarthome-iot#producedBy">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Observation"/>
+        <rdfs:range rdf:resource="https://example.org/smarthome-iot#Sensor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#ruleActionActuator -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/smarthome-iot#ruleActionActuator">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#AutomationRule"/>
+        <rdfs:range rdf:resource="https://example.org/smarthome-iot#Actuator"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#ruleTargetAppliance -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/smarthome-iot#ruleTargetAppliance">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#AutomationRule"/>
+        <rdfs:range rdf:resource="https://example.org/smarthome-iot#Appliance"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#ruleTriggerSensor -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/smarthome-iot#ruleTriggerSensor">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#AutomationRule"/>
+        <rdfs:range rdf:resource="https://example.org/smarthome-iot#Sensor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/smarthome-iot#batteryLevel -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/smarthome-iot#batteryLevel">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Device"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#deviceId -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/smarthome-iot#deviceId">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Device"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#manufacturer -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/smarthome-iot#manufacturer">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Device"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#model -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/smarthome-iot#model">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Device"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#obsTime -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/smarthome-iot#obsTime">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Observation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#obsValue -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/smarthome-iot#obsValue">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#Observation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/smarthome-iot#ruleDescription -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/smarthome-iot#ruleDescription">
+        <rdfs:domain rdf:resource="https://example.org/smarthome-iot#AutomationRule"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2002/07/owl#Nothing -->
+
+    <owl:Class rdf:about="http://www.w3.org/2002/07/owl#Nothing"/>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Actuator -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#Actuator">
+        <rdfs:subClassOf rdf:resource="https://example.org/smarthome-iot#Device"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/smarthome-iot#controls"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/smarthome-iot#Appliance"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Appliance -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#Appliance">
+        <rdfs:subClassOf rdf:resource="https://example.org/smarthome-iot#Device"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/smarthome-iot#AutomationRule -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#AutomationRule"/>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Device -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#Device">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/smarthome-iot#locatedIn"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/smarthome-iot#Room"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/smarthome-iot#DoorLock -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#DoorLock">
+        <rdfs:subClassOf rdf:resource="https://example.org/smarthome-iot#Appliance"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Home -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#Home"/>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Light -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#Light">
+        <rdfs:subClassOf rdf:resource="https://example.org/smarthome-iot#Appliance"/>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Observation -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#Observation">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/smarthome-iot#observedProperty"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/smarthome-iot#PropertyType"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/smarthome-iot#producedBy"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/smarthome-iot#Sensor"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Person -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#Person"/>
+    
+
+
+    <!-- https://example.org/smarthome-iot#PropertyType -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#PropertyType"/>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Room -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#Room">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/smarthome-iot#partOfHome"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="https://example.org/smarthome-iot#Home"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Sensor -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#Sensor">
+        <rdfs:subClassOf rdf:resource="https://example.org/smarthome-iot#Device"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/smarthome-iot#monitors"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/smarthome-iot#PropertyType"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Thermostat -->
+
+    <owl:Class rdf:about="https://example.org/smarthome-iot#Thermostat">
+        <rdfs:subClassOf rdf:resource="https://example.org/smarthome-iot#Appliance"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/smarthome-iot#Alice -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#Alice">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#Person"/>
+        <livesIn rdf:resource="https://example.org/smarthome-iot#HomeA"/>
+        <rdfs:label xml:lang="en">Alice</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Bedroom -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#Bedroom">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#Room"/>
+        <partOfHome rdf:resource="https://example.org/smarthome-iot#HomeA"/>
+        <rdfs:label xml:lang="en">Bedroom</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#DoorLock1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#DoorLock1">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#DoorLock"/>
+        <locatedIn rdf:resource="https://example.org/smarthome-iot#Bedroom"/>
+        <deviceId>DL-001</deviceId>
+        <manufacturer>SecureIt</manufacturer>
+        <model>LockPro</model>
+        <rdfs:label xml:lang="en">Smart Door Lock 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#DoorState -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#DoorState">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#PropertyType"/>
+        <rdfs:label xml:lang="en">Door state</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#HomeA -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#HomeA">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#Home"/>
+        <rdfs:label xml:lang="en">Home A</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#LightBulb1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#LightBulb1">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#Light"/>
+        <locatedIn rdf:resource="https://example.org/smarthome-iot#LivingRoom"/>
+        <deviceId>LB-001</deviceId>
+        <manufacturer>BrightCo</manufacturer>
+        <model>B-Lux</model>
+        <rdfs:label xml:lang="en">Smart Light Bulb 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#LightSwitchActuator1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#LightSwitchActuator1">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#Actuator"/>
+        <controls rdf:resource="https://example.org/smarthome-iot#LightBulb1"/>
+        <locatedIn rdf:resource="https://example.org/smarthome-iot#LivingRoom"/>
+        <deviceId>ACT-001</deviceId>
+        <manufacturer>BrightCo</manufacturer>
+        <model>Switch-X</model>
+        <rdfs:label xml:lang="en">Light Switch Actuator 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#LivingRoom -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#LivingRoom">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#Room"/>
+        <partOfHome rdf:resource="https://example.org/smarthome-iot#HomeA"/>
+        <rdfs:label xml:lang="en">Living Room</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#LockActuator1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#LockActuator1">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#Actuator"/>
+        <controls rdf:resource="https://example.org/smarthome-iot#DoorLock1"/>
+        <locatedIn rdf:resource="https://example.org/smarthome-iot#Bedroom"/>
+        <deviceId>ACT-002</deviceId>
+        <manufacturer>SecureIt</manufacturer>
+        <model>Act-L</model>
+        <rdfs:label xml:lang="en">Lock Actuator 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Motion -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#Motion">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#PropertyType"/>
+        <rdfs:label xml:lang="en">Motion</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#MotionSensor1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#MotionSensor1">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#Sensor"/>
+        <locatedIn rdf:resource="https://example.org/smarthome-iot#LivingRoom"/>
+        <monitors rdf:resource="https://example.org/smarthome-iot#Motion"/>
+        <batteryLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.66</batteryLevel>
+        <deviceId>MS-001</deviceId>
+        <manufacturer>Acme</manufacturer>
+        <model>M2000</model>
+        <rdfs:label xml:lang="en">Motion Sensor 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Obs1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#Obs1">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#Observation"/>
+        <observedProperty rdf:resource="https://example.org/smarthome-iot#Temperature"/>
+        <producedBy rdf:resource="https://example.org/smarthome-iot#TempSensor1"/>
+        <obsTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-01-18T08:00:00</obsTime>
+        <obsValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.5</obsValue>
+        <rdfs:label xml:lang="en">Observation 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Obs2 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#Obs2">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#Observation"/>
+        <observedProperty rdf:resource="https://example.org/smarthome-iot#Motion"/>
+        <producedBy rdf:resource="https://example.org/smarthome-iot#MotionSensor1"/>
+        <obsTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-01-18T08:01:10</obsTime>
+        <obsValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</obsValue>
+        <rdfs:label xml:lang="en">Observation 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Rule1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#Rule1">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#AutomationRule"/>
+        <ruleActionActuator rdf:resource="https://example.org/smarthome-iot#LightSwitchActuator1"/>
+        <ruleTargetAppliance rdf:resource="https://example.org/smarthome-iot#LightBulb1"/>
+        <ruleTriggerSensor rdf:resource="https://example.org/smarthome-iot#MotionSensor1"/>
+        <ruleDescription>If motion is detected in the Living Room, activate the light actuator for LightBulb1.</ruleDescription>
+        <rdfs:label xml:lang="en">Rule 1 - Motion turns on light</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#TempSensor1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#TempSensor1">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#Sensor"/>
+        <locatedIn rdf:resource="https://example.org/smarthome-iot#LivingRoom"/>
+        <monitors rdf:resource="https://example.org/smarthome-iot#Temperature"/>
+        <batteryLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.78</batteryLevel>
+        <deviceId>TS-001</deviceId>
+        <manufacturer>Acme</manufacturer>
+        <model>T1000</model>
+        <rdfs:label xml:lang="en">Temperature Sensor 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/smarthome-iot#Temperature -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/smarthome-iot#Temperature">
+        <rdf:type rdf:resource="https://example.org/smarthome-iot#PropertyType"/>
+        <rdfs:label xml:lang="en">Temperature</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/smarthome-iot#Actuator"/>
+            <rdf:Description rdf:about="https://example.org/smarthome-iot#Appliance"/>
+            <rdf:Description rdf:about="https://example.org/smarthome-iot#Sensor"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/smarthome-iot#AutomationRule"/>
+            <rdf:Description rdf:about="https://example.org/smarthome-iot#Device"/>
+            <rdf:Description rdf:about="https://example.org/smarthome-iot#Home"/>
+            <rdf:Description rdf:about="https://example.org/smarthome-iot#Observation"/>
+            <rdf:Description rdf:about="https://example.org/smarthome-iot#Person"/>
+            <rdf:Description rdf:about="https://example.org/smarthome-iot#PropertyType"/>
+            <rdf:Description rdf:about="https://example.org/smarthome-iot#Room"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
